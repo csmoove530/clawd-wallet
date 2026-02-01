@@ -20,7 +20,9 @@ export type AuditAction =
   | 'limit_exceeded'
   | 'tap_verified'
   | 'tap_headers_included'
-  | 'tap_headers_skipped';
+  | 'tap_headers_skipped'
+  | 'referral_redeemed'
+  | 'referral_redemption_failed';
 
 export interface AuditEntry {
   timestamp: string;

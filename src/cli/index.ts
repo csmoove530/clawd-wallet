@@ -17,6 +17,14 @@ import { uninstallCommand } from './commands/uninstall.js';
 import { exportKeyCommand } from './commands/export-key.js';
 import { verifyCommand } from './commands/verify.js';
 import { tapStatusCommand } from './commands/tap-status.js';
+import { redeemCommand } from './commands/redeem.js';
+import {
+  referralGenerateCommand,
+  referralListCommand,
+  referralStatsCommand,
+  referralTreasuryCommand,
+  referralDeleteCommand
+} from './commands/referral.js';
 
 const program = new Command();
 
@@ -126,6 +134,65 @@ tapCommand
   .description('Show TAP verification status and reputation')
   .action(async () => {
     await tapStatusCommand();
+  });
+
+// Redeem command - for users to redeem referral codes
+program
+  .command('redeem [code]')
+  .description('Redeem a referral code for USDC')
+  .action(async (code?: string) => {
+    await redeemCommand({ code });
+  });
+
+// Referral subcommands - for admins to manage referral codes
+const referralCommand = program
+  .command('referral')
+  .description('Manage referral codes (admin)');
+
+referralCommand
+  .command('generate')
+  .description('Generate new referral codes')
+  .option('-a, --amount <amount>', 'USDC amount per code')
+  .option('-c, --count <count>', 'Number of codes to generate')
+  .option('-e, --expiry <days>', 'Expiry in days (0 = never)')
+  .option('--campaign <name>', 'Campaign name')
+  .option('--prefix <prefix>', 'Code prefix')
+  .option('-j, --json', 'Output as JSON')
+  .action(async (options) => {
+    await referralGenerateCommand(options);
+  });
+
+referralCommand
+  .command('list')
+  .description('List referral codes')
+  .option('-l, --limit <number>', 'Number of codes to show', '20')
+  .option('-a, --active', 'Show only active codes')
+  .option('-r, --redeemed', 'Show only redeemed codes')
+  .option('--campaign <name>', 'Filter by campaign')
+  .option('-j, --json', 'Output as JSON')
+  .action(async (options) => {
+    await referralListCommand(options);
+  });
+
+referralCommand
+  .command('stats')
+  .description('Show referral statistics')
+  .action(async () => {
+    await referralStatsCommand();
+  });
+
+referralCommand
+  .command('treasury')
+  .description('Setup or view treasury wallet')
+  .action(async () => {
+    await referralTreasuryCommand();
+  });
+
+referralCommand
+  .command('delete <code>')
+  .description('Delete a referral code')
+  .action(async (code: string) => {
+    await referralDeleteCommand(code);
   });
 
 // Error handling

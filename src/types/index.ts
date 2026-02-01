@@ -131,3 +131,14 @@ export interface BalanceInfo {
  * TAP (Trusted Agent Protocol) types
  */
 export type { TAPCredentials, TAPIdentityLevel, TAPStatus, TAPHeaders } from '../tap/types.js';
+
+/**
+ * Referral system types
+ */
+export type {
+  ReferralCode,
+  ReferralConfig,
+  RedemptionResult,
+  CodeGenerationOptions,
+  ReferralStats
+} from '../referral/types.js';
