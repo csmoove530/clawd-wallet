@@ -1,3 +1,5 @@
+> Personal side project. Not affiliated with, endorsed by, or representing Visa.
+
 # 🦁 CLAWD Wallet
 
 **Claude's Lightweight Autonomous Wallet for Developers**
@@ -245,7 +247,7 @@ Agent ID:    agent_abc123def456
 Identity:    KYC
 Reputation:  72.5
 Expires:     2026-01-31
-Registry:    https://tap-registry.visa.com/v1
+Registry:    <your TAP registry URL>
 ```
 
 ## MCP Server Tools
@@ -596,7 +598,7 @@ All available environment variables:
 X402_REGISTRY_URL=https://api.x402scan.com  # Default x402 service registry
 
 # TAP configuration
-CLAWD_TAP_REGISTRY=https://tap-registry.visa.com/v1  # TAP Registry URL
+CLAWD_TAP_REGISTRY=<your-tap-registry-url>  # TAP Registry URL
 CLAWD_TAP_DEMO=true                                   # Enable demo verification mode
 
 # Wallet configuration
